@@ -1,0 +1,37 @@
+export enum GameStage {
+  BLACK_SCREEN = 'BLACK_SCREEN',
+  BOOT_SEQUENCE = 'BOOT_SEQUENCE',
+  INTRO_DIALOG = 'INTRO_DIALOG',
+  ACT1_SCENE1_PULSE = 'ACT1_SCENE1_PULSE',
+  ACT1_SCENE2_LIE = 'ACT1_SCENE2_LIE',
+  ACT1_SCENE3_MAP = 'ACT1_SCENE3_MAP',
+  ACT1_END = 'ACT1_END',
+  
+  // ACT 2
+  ACT2_TRANSITION = 'ACT2_TRANSITION',
+  ACT2_INTRO = 'ACT2_INTRO',
+  ACT2_SYNC_1 = 'ACT2_SYNC_1',
+  ACT2_SYNC_2 = 'ACT2_SYNC_2',
+  ACT2_SYNC_3 = 'ACT2_SYNC_3',
+  ACT2_EVALUATION = 'ACT2_EVALUATION',
+
+  // ACT 3 & ENDINGS
+  ACT3_CRITICAL = 'ACT3_CRITICAL',
+  ACT3_DIALOGUE = 'ACT3_DIALOGUE',
+  ACT3_CHOICE = 'ACT3_CHOICE',
+  ENDING_RESET = 'ENDING_RESET',
+  ENDING_EVOLVE = 'ENDING_EVOLVE'
+}
+
+export type LogEntry = {
+  id: string;
+  sender: 'SYSTEM' | 'AI' | 'PLAYER';
+  text: string;
+  glitch?: boolean;
+};
+
+export type Choice = {
+  key: string;
+  label: string;
+  action: () => void;
+};
